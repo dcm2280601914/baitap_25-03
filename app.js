@@ -18,6 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
 app.use('/api/v1/users', require('./routes/users'));
@@ -26,6 +27,7 @@ app.use('/api/v1/products', require('./routes/products'));
 app.use('/api/v1/categories', require('./routes/categories'));
 app.use('/api/v1/inventories', require('./routes/inventory'));
 app.use('/api/v1/auth', require('./routes/auth'));
+app.use('/api/v1/messages', require('./routes/messages'));
 
 //connect
 mongoose.connect('mongodb://localhost:27017/NNPTUD-S4');
